@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Finance Finder checks</title>
+<style>body{font:16px/1.5 system-ui;margin:24px;max-width:760px}li{margin:4px 0}.no{color:#b00;font-weight:700}</style>
+<h1 id="sum"></h1><ul id="list"></ul>
+<script src="../config/jamaica.js"></script><script src="../lang/en.js"></script><script src="../lang/patwa.js"></script><script src="../engine.js"></script><script src="cases.js"></script>
+<script>
+var bad = FF_RESULTS.filter(function (r) { return !r.pass; }).length;
+document.getElementById('sum').textContent = (FF_RESULTS.length - bad) + ' of ' + FF_RESULTS.length + ' checks pass';
+FF_RESULTS.forEach(function (r) { var li = document.createElement('li'); li.textContent = (r.pass ? 'Pass: ' : 'FAIL: ') + r.name + (r.pass ? '' : ' ' + JSON.stringify(r.got)); if (!r.pass) li.className = 'no'; document.getElementById('list').appendChild(li); });
+</script></html>
